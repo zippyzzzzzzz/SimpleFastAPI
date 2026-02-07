@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PCB Defect Detection</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; }
+        th, td { padding: 8px 12px; }
+        th { background: #f2f2f2; }
+        .box { margin-top: 25px; }
+    </style>
+</head>
+<body>
+
+<h2>PCB Defect Detection</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="image" id="imageInput" required>
+    <br><br>
+
+    <img id="preview" width="300"/>
+    <br><br>
+
+    <button type="submit">Upload</button>
+</form>
+
+<script>
+document.getElementById("imageInput").onchange = function () {
+    const [file] = this.files;
+    if (file) {
+        document.getElementById("preview").src = URL.createObjectURL(file);
+    }
+};
+</script>
+
+{% if result %}
+<div class="box">
+
+<h3>Detected Image</h3>
+<img src="{{ result.image_url }}" width="400">
+
+<h3>Detection Result</h3>
+
+{% if result.results %}
+<table border="1">
+    <tr>
+        <th>Label</th>
+        <th>Confidence</th>
+    </tr>
+
+    {% for r in result.results %}
+    <tr>
+        <td>{{ r.label }}</td>
+        <td>{{ r.confidence|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p><b>No defect detected</b></p>
+{% endif %}
+
+{% if result.report %}
+<h3>AI Defect Report</h3>
+<pre style="white-space: pre-wrap;">{{ result.report }}</pre>
+{% endif %}
+
+</div>
+{% endif %}
+
+</body>
+</html>

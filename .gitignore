@@ -1,0 +1,25 @@
+# python env
+env/
+venv/
+.venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# ultralytics output
+runs/
+
+# uploaded / generated images
+media/
+temp/
+
+# logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# vscode
+.vscode/
